@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from .forms import EmployeeForm
 from .models import Employee
 from django.contrib import messages
+from django.db.models import Q
 
 # Create your views here.
 
@@ -26,7 +27,16 @@ def EmployeeView(request):
     
     
 def EmployeeListView(request):
-    employees = Employee.objects.all()
+    query = request.GET.get('q')
+    if query:
+        employees = Employee.objects.filter(
+            Q(employee_id__icontains=query) |
+            Q(emploee_name__icontains=query) |
+            Q(employee_email__icontains=query) |
+            Q(employee_contact__icontains=query)
+        )
+    else:
+        employees = Employee.objects.all()
     return render(request, 'employee_list.html', {'employees': employees})
     
 

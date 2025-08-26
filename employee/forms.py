@@ -12,3 +12,16 @@ class EmployeeForm(forms.ModelForm):
             "employee_email": forms.EmailInput(attrs={"class": "form-control", "placeholder": "Enter Email"}),
             "employee_contact": forms.TextInput(attrs={"class": "form-control", "placeholder": "Enter Contact Number"}),
         }
+
+    def clean_employee_id(self):
+        employee_id = self.cleaned_data.get('employee_id')
+        if Employee.objects.filter(employee_id=employee_id).exists():
+            raise forms.ValidationError("This Employee ID already exists!")
+        return employee_id
+    
+    
+    def clean_employee_email(self):
+        employee_email = self.cleaned_data.get('employee_email')
+        if Employee.objects.filter(employee_email=employee_email).exists():
+            raise forms.ValidationError("This Email already exists!")
+        return employee_email

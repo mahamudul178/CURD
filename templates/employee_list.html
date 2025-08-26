@@ -7,6 +7,21 @@
     <a href="{% url 'employee_create' %}" class="btn btn-primary align-self-center">Create Employee</a>
 </div>
 
+
+
+
+<form method="GET" class="mb-3 d-flex">
+    <input type="text" name="q" class="form-control me-2" placeholder="Search by ID, Name, Email or Contact" value="{{ request.GET.q }}">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a href="{% url 'employee_list' %}" class="btn btn-outline-secondary ms-2">Reset</a>
+</form>
+
+
+{% if employees.count == 0 %}
+    <div class="alert alert-warning">No employees found.</div>
+{% endif %}
+
+
 <div class="card shadow-sm p-4">
     {% if messages %}
     {% for message in messages %}
